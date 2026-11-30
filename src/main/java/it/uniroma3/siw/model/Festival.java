@@ -2,6 +2,8 @@ package it.uniroma3.siw.model;
 //importazione degli strumenti che serviranno a jakarta per salvare i dati della classe nel database
 
 import jakarta.persistence.*;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
 
 import java.time.LocalDate;
 import java.util.List;
@@ -14,10 +16,18 @@ public class Festival {
     private Long id;
 
     //attributi del Festival
+    @NotBlank(message = "Il nome è obbligatorio")
     private String name;
+
+    @NotBlank(message = "La città è obbligatoria")
     private String city;
+
     private String edition;
+
+    @NotNull(message = "La data di inizio è obbligatoria")
     private LocalDate startDate;
+
+    @NotNull(message = "La data di fine è obbligatoria")
     private LocalDate endDate;
 
     //un festival ha diverse sale dove proiettare i film e in piu cin cascade dici che quando cancelli il festival, cancelli anche le sue sale

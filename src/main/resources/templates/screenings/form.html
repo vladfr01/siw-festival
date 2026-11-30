@@ -10,6 +10,7 @@
 <p th:text="${festival.name}">Festival di Cannes</p>
 <p><a th:href="@{/festivals/{id}(id=${festival.id})}">← Torna al festival</a></p>
 
+<p class="error" th:if="${error}" th:text="${error}">Messaggio di errore</p>
 <form th:action="@{/festivals/{id}/screenings(id=${festival.id})}" method="post">
     <p><label>Film<br>
         <select name="movieId" required>

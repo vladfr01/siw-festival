@@ -10,11 +10,16 @@
 <p><a href="/festivals">← Tutti i festival</a></p>
 
 <form th:action="@{/festivals}" method="post" th:object="${festival}">
-    <p><label>Nome<br><input type="text" th:field="*{name}" required></label></p>
-    <p><label>Città<br><input type="text" th:field="*{city}" required></label></p>
+    <p><label>Nome<br><input type="text" th:field="*{name}"></label></p>
+        <span class="error" th:if="${#fields.hasErrors('name')}" th:errors="*{name}">Errore</span>
+    <p><label>Città<br><input type="text" th:field="*{city}"></label></p>
+        <span class="error" th:if="${#fields.hasErrors('city')}" th:errors="*{city}">Errore</span>
     <p><label>Edizione<br><input type="text" th:field="*{edition}" placeholder="es. 83ª edizione"></label></p>
+        <span class="error" th:if="${#fields.hasErrors('edition')}" th:errors="*{edition}">Errore</span>
     <p><label>Data di inizio<br><input type="date" th:field="*{startDate}"></label></p>
+        <span class="error" th:if="${#fields.hasErrors('startDate')}" th:errors="*{startDate}">Errore</span>
     <p><label>Data di fine<br><input type="date" th:field="*{endDate}"></label></p>
+    <span class="error" th:if="${#fields.hasErrors('endDate')}" th:errors="*{endDate}">Errore</span>
     <button type="submit">Salva il festival</button>
 </form>
 </body>

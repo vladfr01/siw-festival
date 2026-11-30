@@ -41,11 +41,12 @@
 <h2>Programma</h2>
 <p><a th:href="@{/festivals/{id}/screenings/new(id=${festival.id})}">+ Programma una proiezione</a></p>
 <table th:unless="${screenings.isEmpty()}">
-    <tr><th>Data</th><th>Film</th><th>Sala</th></tr>
+    <tr><th>Data</th><th>Film</th><th>Sala</th><th>Fine</th></tr>
     <tr th:each="screening : ${screenings}">
         <td th:text="${screening.startTime}">2025-05-14 19:00</td>
         <td><a th:href="@{/movies/{id}(id=${screening.movie.id})}" th:text="${screening.movie.title}">La grande bellezza</a></td>
         <td th:text="${screening.room.name}">Grand Théâtre Lumière</td>
+        <td th:text="${screening.endTime}">21:21</td>
     </tr>
 </table>
 <p th:if="${screenings.isEmpty()}">Nessuna proiezione in programma</p>

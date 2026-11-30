@@ -3,14 +3,18 @@ package it.uniroma3.siw.controller;
 
 //tutti i diversi import
 
+import it.uniroma3.siw.controller.validator.FestivalValidator;
 import it.uniroma3.siw.model.Festival;
 import it.uniroma3.siw.service.FestivalService;
 import it.uniroma3.siw.service.ScreeningService;
+import jakarta.validation.Valid;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
+import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.*;
-import java.time.LocalDateTime;
+import it.uniroma3.siw.controller.validator.FestivalValidator;
 
+import java.time.LocalDateTime;
 import java.util.Optional;
 
 
@@ -20,10 +24,12 @@ public class FestivalController {
     //creo variabile cuoco dentro questa classe
     private final FestivalService festivalService;
     private final ScreeningService screeningService;
+    private final FestivalValidator festivalValidator;
 
-    public FestivalController(FestivalService festivalService, ScreeningService screeningService) {
+    public FestivalController(FestivalService festivalService, ScreeningService screeningService, FestivalValidator festivalValidator) {
         this.festivalService = festivalService;
         this.screeningService = screeningService;
+        this.festivalValidator = festivalValidator;
     }
 
     //il cameriere porta al cliente il modulo vuoto per inserire il nuovo piatto dentro al menu
@@ -35,7 +41,9 @@ public class FestivalController {
 
     //il cameriere riceve il modulo compilato
     @PostMapping("/festivals")
-    public String save(@ModelAttribute("festival") Festival festival){
+    public String save(@Valid @ModelAttribute("festival") Festival festival, BindingResult bindingResult){
+        festivalValidator.validate(festival, bindingResult);
+        if(bindingResult.hasErrors()){return "festivals/form";} //rimostra il modulo con gli errori
         Festival saved = festivalService.save(festival); // il salvataggio del cuoco (che poi farebbe il magazzino)
         return "redirect:/festivals/" + saved.getId();
     }
@@ -81,8 +89,14 @@ public class FestivalController {
 
     // riceve il modulo compilato
     @PostMapping("/festivals/{id}/screenings")
-    public String scheduleScreening(@PathVariable Long id, @RequestParam Long movieId, @RequestParam Long roomId, @RequestParam LocalDateTime startTime) {
-        screeningService.schedule(movieId, roomId, startTime);
+    public String scheduleScreening(@PathVariable Long id, @RequestParam Long movieId, @RequestParam Long roomId, @RequestParam LocalDateTime startTime, Model model) {
+        try {
+            screeningService.schedule(movieId, roomId, startTime);
+        } catch (IllegalArgumentException e) {
+            model.addAttribute("festival", festivalService.findById(id).get());
+            model.addAttribute("error", e.getMessage());
+            return "screenings/form";
+        }
         return "redirect:/festivals/" + id;
     }
 }
