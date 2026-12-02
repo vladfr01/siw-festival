@@ -1,6 +1,8 @@
 package it.uniroma3.siw.model;
 
 import jakarta.persistence.*;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Size;
 
 @Entity
 @Table(name = "users")
@@ -9,9 +11,12 @@ public class User {
     @GeneratedValue(strategy = GenerationType.AUTO)
     private Long id;
 
+    @NotBlank(message = "Lo username è obbligatorio")
     @Column(unique = true, nullable = false)
     private String username;
 
+    @NotBlank(message = "La password è obbligatoria")
+    @Size(min = 4, message = "La password deve avere almeno 4 caratteri")
     @Column(nullable = false)
     private String password;   // CIFRATA, mai in chiaro
 

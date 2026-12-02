@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="it" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Nuova Registrazione</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<h1>Registrati</h1>
+<p><a href="/login">Hai gia un Account? Clicca qui per accedere</a></p>
+<form th:action="@{/register}" method="post" th:object="${user}">
+    <p><label>Username<br><input type="text" th:field="*{username}"></label></p>
+    <span class="error" th:if="${#fields.hasErrors('username')}" th:errors="*{username}">Errore</span>
+    <p><label>Password<br><input type="password" th:field="*{password}"></label></p>
+    <span class="error" th:if="${#fields.hasErrors('password')}" th:errors="*{password}">Errore</span>
+
+    <button type="submit">Salva il profilo</button>
+</form>
+</body>
+</html>
