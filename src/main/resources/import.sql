@@ -36,3 +36,5 @@ insert into screening (id, start_time, movie_id, room_id) values (nextval('scree
 insert into screening (id, start_time, movie_id, room_id) values (nextval('screening_seq'), '2025-08-28 20:00:00', (select id from movie where title = 'Nuovo Cinema Paradiso'), (select id from room where name = 'Sala Grande'));
 insert into screening (id, start_time, movie_id, room_id) values (nextval('screening_seq'), '2025-08-29 22:00:00', (select id from movie where title = 'Oppenheimer'), (select id from room where name = 'Sala Darsena'));
 
+insert into users(id, username, password, role) values (nextval('users_seq'), 'admin', '$2a$10$z/hrvW06h1Q0BErrSzIOTOXamAn1ForPY8xu80GbmJxJgvxMC4lwi', 'ADMIN');
+insert into users(id, username, password, role) values (nextval('users_seq'), 'mario', '$2a$10$VAU1kEjU3FZG2OPTKhIu7ezRtx.3YEMYB4cJo0hIaKk4QCKr7SWoy', 'USER');
