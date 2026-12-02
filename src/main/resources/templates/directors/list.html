@@ -8,7 +8,7 @@
 <body>
 <h1>Registi</h1>
 <p><a href="/">Torna alla home</a></p>
-
+<p th:if="${isAdmin}"><a href="/directors/new">+ Aggiungi regista</a></p>
 <p th:if="${directors.isEmpty()}">Non ci sono registi nel sistema.</p>
 
 <section class="film-grid">

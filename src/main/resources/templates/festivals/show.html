@@ -7,7 +7,7 @@
 </head>
 <body>
 <h1 th:text="${festival.name}">Nome del Festival</h1>
-<form th:action="@{/festivals/{id}/delete(id=${festival.id})}" method="post">
+<form th:if="${isAdmin}" th:action="@{/festivals/{id}/delete(id=${festival.id})}" method="post">
     <button type="submit">Elimina festival</button>
 </form>
 <p><a href="/festivals">← Tutti i festival</a></p>
@@ -39,7 +39,7 @@
 <p th:if="${festival.rooms.isEmpty()}">Nessuna sala presente</p>
 
 <h2>Programma</h2>
-<p><a th:href="@{/festivals/{id}/screenings/new(id=${festival.id})}">+ Programma una proiezione</a></p>
+<p><a th:if="${isAdmin}" th:href="@{/festivals/{id}/screenings/new(id=${festival.id})}">+ Programma una proiezione</a></p>
 <table th:unless="${screenings.isEmpty()}">
     <tr><th>Data</th><th>Film</th><th>Sala</th><th>Fine</th></tr>
     <tr th:each="screening : ${screenings}">

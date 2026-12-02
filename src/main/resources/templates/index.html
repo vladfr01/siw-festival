@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="it">
+<html lang="it" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
     <title>SIW Festival</title>
@@ -7,6 +7,13 @@
 </head>
 <body>
     <h1>SIW Festival</h1>
+    <p th:if="${currentUser}">
+        Ciao, <strong th:text="${currentUser}">admin</strong>!
+    <form th:action="@{/logout}" method="post" style="display:inline">
+        <button type="submit">Esci</button>
+    </form>
+    </p>
+    <p th:unless="${currentUser}"><a href="/login">Accedi</a></p>
     <p>Benvenuto nel sistema di gestione dei festival cinematografici</p>
     <p><a href="/movies">Vai all'elenco dei Film</a></p>
     <p><a href="/directors">Vai all'elenco dei Registi</a></p>
