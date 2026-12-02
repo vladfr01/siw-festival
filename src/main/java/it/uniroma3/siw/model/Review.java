@@ -15,6 +15,9 @@ public class Review {
     @ManyToOne
     private Movie movie;
 
+    @ManyToOne
+    private User author;
+
     //GETTER E SETTER
     public Long getId() {return id;}
     public void setId(Long id) {this.id = id;}
@@ -27,4 +30,7 @@ public class Review {
 
     public Movie getMovie() {return movie;}
     public void setMovie(Movie movie) {this.movie = movie;}
+
+    public User getAuthor() {return author;}
+    public void setAuthor(User author) {this.author = author;}
 }

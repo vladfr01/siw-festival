@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="it" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Modifica recensione</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<h1>Modifica recensione</h1>
+<p th:text="${review.movie.title}">Oppenheimer</p>
+<p><a th:href="@{/movies/{id}(id=${review.movie.id})}">← Torna al film</a></p>
+
+<form th:action="@{/reviews/{id}/edit(id=${review.id})}" method="post">
+    <p><label>Voto (da 1 a 5)<br>
+        <input type="number" name="rating" th:value="${review.rating}" min="1" max="5" required>
+    </label></p>
+    <p><label>Cosa ne penso<br>
+        <textarea name="text" rows="4" cols="50" th:text="${review.text}" required></textarea>
+    </label></p>
+    <button type="submit">Salva la recensione</button>
+</form>
+</body>
+</html>

@@ -26,6 +26,8 @@ public class SecurityConfig {
                         .requestMatchers("/festivals/new", "/directors/new").hasRole("ADMIN")
                         .requestMatchers("/festivals/*/delete", "/festivals/*/screenings/**").hasRole("ADMIN")
                         .requestMatchers(HttpMethod.POST, "/festivals", "/directors").hasRole("ADMIN")
+                        // per modificare una recensione bisogna aver fatto login
+                        .requestMatchers("/reviews/**").authenticated()
                         // tutto il resto è pubblico
                         .anyRequest().permitAll()
                 )

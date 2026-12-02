@@ -45,10 +45,13 @@
 
 <h2>Recensioni</h2>
 <table th:unless="${movie.reviews.isEmpty()}">
-    <tr><th>Voto</th><th>Cosa ne penso</th></tr>
+    <tr><th>Voto</th><th>Cosa ne penso</th><th>Utente</th><th></th></tr>
     <tr th:each="review : ${movie.reviews}">
         <td th:text="${review.rating} + '/5'">5</td>
         <td th:text="${review.text}">Colpito dalla sceneggiatura e dai dettagli</td>
+        <td th:text="${review.author?.username}">mario</td>
+        <td><a th:if="${review.author?.username == currentUser}"
+               th:href="@{/reviews/{id}/edit(id=${review.id})}">Modifica</a></td>
     </tr>
 </table>
 <p th:if="${movie.reviews.isEmpty()}">Ancora nessuna recensione</p>
